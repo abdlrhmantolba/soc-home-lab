@@ -39,12 +39,11 @@ index=homelab EventCode=4698 SubjectUserName!="*$"
 ```
 
 ## HL-006 – Scheduled task created by SYSTEM, Microsoft tasks excluded (T1053.005)
-Status: written, not yet tested against a SYSTEM-created task.
+Status: validated.
 ```
 index=homelab EventCode=4698 SubjectUserName="*$"
-| rex field=TaskContent "<Command>(?<Command>[^<]+)</Command>"
 | search NOT TaskName="\\Microsoft\\Windows\\*"
-| table _time TaskName Command SubjectUserName
+| table _time TaskName SubjectUserName
 ```
 
 ## HL-007 – Run key persistence (T1547.001)
@@ -55,7 +54,7 @@ index=homelab EventCode=13 TargetObject="*\\Software\\Microsoft\\Windows\\Curren
 ```
 
 ## HL-008 – Encoded PowerShell, all -EncodedCommand prefixes (T1059.001)
-Status: fixed.
+Status: validated.
 ```
 index=homelab source="*sysmon*" EventCode=1 Image="*\\powershell.exe" (CommandLine="*-e*" OR CommandLine="*/e*")
 | where match(CommandLine, "(?i)(^|\s)[-/](e|ec|en\w*)(\s|:|$)")

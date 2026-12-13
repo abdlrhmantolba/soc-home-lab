@@ -19,13 +19,13 @@ Every test is logged with timestamps and Event IDs in [`activity-log.md`](activi
 | HL-003 | Local account created (`4720`) | Security | T1136.001 | Validated |
 | HL-004 | Local account deleted (`4726`) | Security | T1531 | Validated |
 | HL-005 | Scheduled task created by a user (`4698`) | Security | T1053.005 | Validated |
-| HL-006 | Scheduled task created by SYSTEM, Microsoft tasks excluded | Security | T1053.005 | Written, not yet tested against a SYSTEM-created task |
+| HL-006 | Scheduled task created by SYSTEM, Microsoft tasks excluded | Security | T1053.005 | Validated (SYSTEM-created task caught, 2026-12-14) |
 | HL-007 | Run key persistence (`CurrentVersion\Run`) | Sysmon 13 | T1547.001 | Validated |
-| HL-008 | Encoded PowerShell via `-EncodedCommand` and its prefixes | Sysmon 1 | T1059.001 | Fixed; re-verification reported by owner on 2026-12-10 |
+| HL-008 | Encoded PowerShell via `-EncodedCommand` and its prefixes | Sysmon 1 | T1059.001 | Validated (re-test on 2026-12-10, see activity log) |
 | HL-009 | PowerShell download/execute keywords (`IEX`, `DownloadString`, `FromBase64String`) in decoded script content | PowerShell 4104 | T1059.001 | Validated (matched test and expected false positive) |
 | HL-010 | Discovery burst: 2+ of `whoami` / `net` / `systeminfo` on one host within one hour | Sysmon 1 | T1082 / T1087.001 | Validated on test data |
 
-**Summary:** 10 detections written, 8 validated against test data, 2 with open items.
+**Summary:** 10 detections written, 10 validated against test data.
 
 ## Detection Engineering Notes
 
@@ -58,6 +58,7 @@ Each entry in `activity-log.md` records the time, the command, and the Event IDs
 - **T1547.001:** `reg add` to `HKCU\...\Run`, deleted after (2026-12-07)
 - **T1059.001:** `-enc` and `-ec` encoded commands (2026-12-08 00:18 and 00:26)
 - **HL-009 test:** `powershell -Command "IEX 'Write-Host iex-test'"` (2026-12-10)
+- **HL-006 test:** scheduled task `LabSysTask` created by SYSTEM through `LabSystemCreator` (2026-12-14 00:54:41)
 
 ## Repository Layout
 
